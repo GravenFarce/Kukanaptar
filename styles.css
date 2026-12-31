@@ -42,21 +42,27 @@ footer p { margin: 0.25rem 0 0; color: var(--muted); }
 .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 
 .day {
-  background: var(--card);
-  border: 2px solid transparent;
-  border-radius: 0.75rem;
-  padding: 0.55rem 0.75rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.5rem;
+  min-height: 3.5rem;
+  overflow: hidden;
+  background: var(--card);
+  border: 3px solid transparent;
+  border-radius: 0.75rem;
 }
 
-.day.past { opacity: 0.45; }
+.day.past { opacity: 0.5; }
 .day.next { border-color: var(--accent); }
 
-.date { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.date {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-weight: 600;
+}
 
 .badge {
   background: var(--accent);
@@ -66,13 +72,18 @@ footer p { margin: 0.25rem 0 0; color: var(--muted); }
   font-size: 0.8rem;
 }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+/* Azonos szélességű színoszlop, hogy görgetés közben a színek egy vonalban legyenek. */
+.tags { display: flex; width: 55%; max-width: 14rem; }
 
-.tag { border-radius: 0.4rem; padding: 0.15rem 0.55rem; font-size: 0.9rem; font-weight: 600; }
+.tag { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.legend li { border-radius: 0.4rem; padding: 0.15rem 0.6rem; font-size: 0.9rem; font-weight: 700; }
+
 .muanyag { background: #ffd83d; color: #2b2300; }
 .papir { background: #1f5fbf; color: #fff; }
 .zold { background: #2e7d32; color: #fff; }
-.fenyo { background: #0f4c43; color: #fff; }
+.fenyo { background: #7b4a24; color: #fff; }
 
 #year { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); align-items: start; }
 
@@ -98,4 +109,9 @@ footer { margin-top: 2.5rem; }
 
   h2 { margin-top: 1.25rem; }
   .button { display: block; text-align: center; padding: 0.9rem; }
+}
+
+@media (max-width: 22rem) {
+  .date, .tag { font-size: 0.875rem; }
+  .date { padding-inline: 0.5rem; }
 }
