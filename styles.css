@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f1;
+  --card: #fff;
+  --text: #1d211b;
+  --muted: #5b6256;
+  --accent: #2f6b3a;
+  --on-accent: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141612;
+    --card: #20241d;
+    --text: #eceee8;
+    --muted: #a8b0a1;
+    --accent: #8fd19a;
+    --on-accent: #10240f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+h1 { margin: 0; font-size: 1.75rem; }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.35rem; }
+h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+header p, footer p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+
+.day {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.day.past { opacity: 0.45; }
+.day.next { border-color: var(--accent); }
+
+.date { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 600; }
+
+.badge {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 1rem;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+
+.tag { border-radius: 0.4rem; padding: 0.15rem 0.55rem; font-size: 0.9rem; font-weight: 600; }
+.muanyag { background: #ffd83d; color: #2b2300; }
+.papir { background: #1f5fbf; color: #fff; }
+.zold { background: #2e7d32; color: #fff; }
+.fenyo { background: #0f4c43; color: #fff; }
+
+#year { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); align-items: start; }
+
+.notice { background: var(--card); border-radius: 0.75rem; padding: 0.75rem; font-weight: 600; }
+
+footer { margin-top: 2.5rem; }
+
+.button {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
