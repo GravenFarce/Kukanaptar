@@ -21,7 +21,7 @@ function buildIcs(schedule) {
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       `DESCRIPTION:Tedd ki ma este: ${summary}`,
-      'TRIGGER:-PT6H',
+      'TRIGGER:-PT5H',
       'END:VALARM',
       'END:VEVENT',
     ];

@@ -12,8 +12,8 @@ test('minden gyűjtési nap egy egész napos esemény, emlékeztetővel', () => 
   assert.strictEqual(events.length, 49);
   for (const event of events) {
     assert.match(event, /DTSTART;VALUE=DATE:2027\d{4}\r\n/);
-    // Az egész napos esemény 00:00-kor kezdődik: -6 óra = előző nap 18:00.
-    assert.match(event, /BEGIN:VALARM\r\nACTION:DISPLAY\r\n[^]*TRIGGER:-PT6H\r\n/);
+    // Az egész napos esemény 00:00-kor kezdődik: -5 óra = előző nap 19:00.
+    assert.match(event, /BEGIN:VALARM\r\nACTION:DISPLAY\r\n[^]*TRIGGER:-PT5H\r\n/);
   }
 });
 
