@@ -37,7 +37,7 @@ main {
 h1 { margin: 0; font-size: 1.75rem; }
 h2 { margin: 2rem 0 0.75rem; font-size: 1.35rem; }
 h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
-header p, footer p { margin: 0.25rem 0 0; color: var(--muted); }
+footer p { margin: 0.25rem 0 0; color: var(--muted); }
 
 .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 
@@ -45,13 +45,18 @@ header p, footer p { margin: 0.25rem 0 0; color: var(--muted); }
   background: var(--card);
   border: 2px solid transparent;
   border-radius: 0.75rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
 }
 
 .day.past { opacity: 0.45; }
 .day.next { border-color: var(--accent); }
 
-.date { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 600; }
+.date { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
 
 .badge {
   background: var(--accent);
@@ -61,7 +66,7 @@ header p, footer p { margin: 0.25rem 0 0; color: var(--muted); }
   font-size: 0.8rem;
 }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
 
 .tag { border-radius: 0.4rem; padding: 0.15rem 0.55rem; font-size: 0.9rem; font-weight: 600; }
 .muanyag { background: #ffd83d; color: #2b2300; }
@@ -84,4 +89,13 @@ footer { margin-top: 2.5rem; }
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
+}
+
+@media (max-width: 30rem) {
+  main {
+    padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  }
+
+  h2 { margin-top: 1.25rem; }
+  .button { display: block; text-align: center; padding: 0.9rem; }
 }
