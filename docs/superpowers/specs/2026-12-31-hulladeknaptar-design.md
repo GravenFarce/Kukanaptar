@@ -5,7 +5,7 @@ A saját háztartásunk egy pillantással lássa, melyik pénteken mit kell kite
 
 ## Tartalom, fentről lefelé
 1. **Aktuális hónap** pénteki gyűjtései, a következő gyűjtés kiemelve.
-2. **Teljes 2027-es év**, hónapokra bontva, csak péntekek.
+2. **A többi hónap**: csak az aktuális utáni hónapok, péntekenként (módosítva: az elmúlt hónapok nem jelennek meg).
 3. **Forrás:** rövid szöveg és gomb az eredeti DTKH PDF-hez.
 
 ## Szabályok

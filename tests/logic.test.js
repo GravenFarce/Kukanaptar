@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const SCHEDULE = require('../data.js');
-const { todayIso, collections, viewState } = require('../logic.js');
+const { todayIso, collections, viewState, laterMonths } = require('../logic.js');
 
 test('minden dátum 2027-es péntek', () => {
   for (const { date } of collections(SCHEDULE)) {
@@ -34,4 +34,12 @@ test('viewState határesetek', () => {
   assert.deepStrictEqual(v('2027-01-30'), { month: 1, expired: false, next: '2027-02-12' });
   assert.deepStrictEqual(v('2027-12-31'), { month: 12, expired: false, next: '2027-12-31' });
   assert.deepStrictEqual(v('2028-01-01'), { month: 12, expired: true, next: null });
+});
+
+test('laterMonths: csak az aktuális utáni hónapok', () => {
+  const later = (d) => laterMonths(viewState(SCHEDULE, d));
+  assert.deepStrictEqual(later('2026-12-31'), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepStrictEqual(later('2027-03-15'), [4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepStrictEqual(later('2027-12-01'), []);
+  assert.deepStrictEqual(later('2028-01-01'), []);
 });

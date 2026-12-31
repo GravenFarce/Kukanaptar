@@ -27,4 +27,10 @@ function viewState(schedule, today) {
   return { month, expired: year > schedule.year, next: next ? next.date : null };
 }
 
-if (typeof module !== 'undefined') module.exports = { todayIso, collections, viewState };
+// A felül már látható és az elmúlt hónapok nem kerülnek az alsó listába.
+function laterMonths({ month, expired }) {
+  if (expired) return [];
+  return Array.from({ length: 12 - month }, (_, i) => month + 1 + i);
+}
+
+if (typeof module !== 'undefined') module.exports = { todayIso, collections, viewState, laterMonths };

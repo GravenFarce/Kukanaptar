@@ -37,7 +37,8 @@ function currentDay() {
 function render() {
   const today = currentDay();
   const all = collections(SCHEDULE);
-  const { month, expired, next } = viewState(SCHEDULE, today);
+  const view = viewState(SCHEDULE, today);
+  const { month, expired, next } = view;
   const inMonth = (m) => all.filter((c) => monthOf(c.date) === m).map((c) => dayItem(c, today, next));
 
   document.getElementById('current-title').textContent = `${MONTHS[month - 1]} ${SCHEDULE.year}`;
@@ -50,11 +51,13 @@ function render() {
   notice.textContent = message;
   notice.hidden = !message;
 
-  document.getElementById('year').replaceChildren(...MONTHS.map((name, i) => {
+  const later = laterMonths(view);
+  document.getElementById('later').hidden = later.length === 0;
+  document.getElementById('year').replaceChildren(...later.map((m) => {
     const block = element('div', 'month');
     const list = element('ul', 'days');
-    list.append(...inMonth(i + 1));
-    block.append(element('h3', '', name), list);
+    list.append(...inMonth(m));
+    block.append(element('h3', '', MONTHS[m - 1]), list);
     return block;
   }));
 }
