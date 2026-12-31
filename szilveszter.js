@@ -66,6 +66,7 @@ function showGreeting() {
   $('title').textContent = '🎆 Boldog új évet! 🎆';
   $('clock').textContent = '2027';
   $('clock').classList.remove('final');
+  $('flag').hidden = false;
   setInterval(fireworks, 600);
 }
 
@@ -90,10 +91,10 @@ function tick() {
     playAnthem();
     return;
   }
-  const final = seconds <= 10;
+  const final = seconds <= 60;
   $('clock').textContent = final ? seconds : text;
   $('clock').classList.toggle('final', final);
-  if (final && seconds !== lastSecond) beep(660);
+  if (seconds <= 10 && seconds !== lastSecond) beep(660);
   lastSecond = seconds;
 }
 

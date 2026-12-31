@@ -31,6 +31,9 @@
     #clock.final { font-size: 55vw; color: #ffd000; }
     button { font: inherit; font-weight: 700; border: 0; border-radius: 2rem; padding: 0.9rem 1.6rem; background: #ffd000; color: #221c00; }
     p { margin: 0; color: #c3c9e8; max-width: 22rem; }
+    #flag { width: min(70vw, 20rem); aspect-ratio: 2 / 1; border-radius: 0.5rem; background: linear-gradient(#ce2939 33.33%, #fff 33.33% 66.66%, #477050 66.66%); box-shadow: 0 0 2rem rgb(255 255 255 / 25%); animation: wave 2.5s ease-in-out infinite alternate; }
+    #flag[hidden] { display: none; }
+    @keyframes wave { from { transform: rotate(-2deg); } to { transform: rotate(2deg) scale(1.03); } }
     .spark { position: fixed; width: 8px; height: 8px; border-radius: 50%; animation: burst 1.4s ease-out forwards; }
     @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; } }
     @media (min-width: 40rem) { #clock { font-size: 7rem; } #clock.final { font-size: 16rem; } }
@@ -38,6 +41,7 @@
 </head>
 <body>
   <main>
+    <div id="flag" role="img" aria-label="Magyar zászló" hidden></div>
     <h1 id="title">Éjfélig hátravan 🥂</h1>
     <div id="clock" role="timer">--:--:--</div>
     <button id="sound" type="button">🔊 Hang bekapcsolása</button>
@@ -46,6 +50,6 @@
 
   <audio id="anthem" src="https://www.oktatas.hu/pub_bin/dload/kozoktatas/Himnusz.mp3" preload="auto"></audio>
   <script src="countdown.js"></script>
-  <script src="szilveszter.js"></script>
+  <script src="szilveszter.js?v=2"></script>
 </body>
 </html>
