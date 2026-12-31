@@ -17,13 +17,14 @@ function dayItem({ date, types }, today, next) {
   if (date < today) item.classList.add('past');
   if (date === next) item.classList.add('next');
 
-  const head = element('div', 'date', `Péntek, ${shortDate(date)}`);
-  if (date === next) head.append(element('span', 'badge', date === today ? 'ma' : 'következő'));
+  const head = element('div', 'date', String(Number(date.slice(8))));
+  head.append(element('small', '', SHORT_MONTHS[monthOf(date) - 1]));
 
   const tags = element('div', 'tags');
   for (const type of types) tags.append(element('span', `tag ${type}`, TYPE_NAMES[type]));
 
   item.append(head, tags);
+  if (date === next) item.append(element('span', 'badge', date === today ? 'ma' : 'következő'));
   return item;
 }
 
